@@ -26,9 +26,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .journal {
-  max-width: 720px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 64px 28px 120px;
+  padding: 64px 56px 120px;
   background: var(--paper);
   min-height: 100vh;
   box-shadow: 0 0 0 1px var(--rule);
@@ -85,7 +85,7 @@ h2 { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; }
 /* Body text */
 p {
   margin: 0 0 1.05rem;
-  max-width: 68ch;
+  max-width: 78ch;
   hyphens: manual;
 }
 section > p:first-of-type,
@@ -171,6 +171,19 @@ figure.row {
   align-items: start;
 }
 figure.single img { max-width: 100%; }
+figure.scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fff;
+}
+figure.scroll img {
+  width: 2000px;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+}
 @media (max-width: 560px) {
   figure.row { grid-template-columns: 1fr; }
 }
@@ -179,6 +192,7 @@ figure.single img { max-width: 100%; }
 @media (max-width: 600px) {
   body { font-size: 16.5px; }
   .journal { padding: 40px 20px 90px; box-shadow: none; }
+  figure.scroll img { width: 1600px; }
   h1.unnumbered:first-of-type { font-size: 1.7rem; }
   section > h1 { font-size: 1.3rem; }
 }
@@ -438,6 +452,7 @@ figure.single img { max-width: 100%; }
 <p>While I was investigating the interaction, Paula and I also started developing the game itself more concretely.</p>
 <p>We realised that if the project is about the experience of time, we did not want the mechanic to exist separately from the character's life.</p>
 <p>We therefore started building a lifetime for the protagonist.</p>
+<figure class="scroll"><img src="img/lifetime_timeline.png" alt="Lifetime timeline from the Narrative board in Figma"></figure>
 <p>The story begins in childhood, when she spends time with her grandmother. The grandmother teaches her how to knit, and knitting becomes part of a shared routine between them.</p>
 <p>We started imagining these moments not only as lessons, but as ordinary time spent together: preparing something to drink or eat, sitting together, talking, making mistakes, trying again, and gradually learning.</p>
 <p>The knitting is therefore connected to the relationship before it becomes connected to memory.</p>
