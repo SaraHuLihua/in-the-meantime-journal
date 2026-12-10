@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In the Meantime - Process Journal</title>
+<meta name="claude:search" content="Process journal for the thesis project In the Meantime, a research diary on repetitive, accumulative interaction with knitting as its main mechanic. Covers the reasons for each design decision, the playtests and the prototype phases in dated sections, with screenshots from Figma. Styled as a long-form single-column web page, similar to a developer journal.">
+<style>
+:root {
+  --ink: #1f2328;
+  --muted: #5b6470;
+  --accent: #7a4a2e;
+  --accent-soft: #f4ece4;
+  --rule: #e2dbd2;
+  --paper: #fffdf9;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f3efe9;
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.journal {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 28px 120px;
+  background: var(--paper);
+  min-height: 100vh;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* Title */
+h1.unnumbered:first-of-type {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 2.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4em;
+  color: var(--ink);
+}
+h1.unnumbered:first-of-type strong { font-weight: 700; }
+
+/* Section headings */
+section { margin-top: 3.2rem; }
+section:first-of-type { margin-top: 1.6rem; }
+section > h1 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  margin: 0 0 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+}
+section > h1 strong { font-weight: 700; }
+
+/* Subheadings */
+h2, h3 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.3;
+}
+h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 2rem 0 0.6rem;
+}
+h4 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: none;
+  margin: 2.2rem 0 0.7rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--accent-soft);
+}
+h2 { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; }
+
+/* Body text */
+p {
+  margin: 0 0 1.05rem;
+  max-width: 68ch;
+  hyphens: manual;
+}
+section > p:first-of-type,
+section > h1 + p { font-size: 1.06em; }
+
+/* Question lines and formulas */
+p.question {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 1.3rem;
+}
+p.formula {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  text-align: center;
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin: 1.4rem 0 1.6rem;
+  font-size: 0.98rem;
+}
+
+/* Quotes */
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+}
+blockquote p { margin-bottom: 0.6rem; }
+blockquote > p:last-child { margin-bottom: 0; }
+
+/* Lists */
+ul {
+  padding-left: 1.3rem;
+  margin: 0.4rem 0 1.3rem;
+}
+ul li { margin-bottom: 0.4rem; }
+ul li blockquote { margin: 0; }
+ul.checklist {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.2rem 0 1.4rem;
+}
+ul.checklist li {
+  position: relative;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-bottom: 1px dotted var(--rule);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+ul.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Images */
+figure {
+  margin: 1.8rem 0;
+  padding: 0;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+figure.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+figure.single img { max-width: 100%; }
+@media (max-width: 560px) {
+  figure.row { grid-template-columns: 1fr; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body { font-size: 16.5px; }
+  .journal { padding: 40px 20px 90px; box-shadow: none; }
+  h1.unnumbered:first-of-type { font-size: 1.7rem; }
+  section > h1 { font-size: 1.3rem; }
+}
+
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .journal { box-shadow: none; padding: 0; max-width: none; }
+  section { break-inside: auto; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  figure { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<main class="journal">
+<h1 class="title" id="in-the-meantime---process-journal"><strong>In the Meantime - Process Journal</strong></h1><section>
+<h2 class="unnumbered" id="starting-point---exploring-possible-themes"><strong>Starting point - Exploring possible themes</strong></h2>
+<p>Before deciding what I wanted to make, I did not start from a mechanic.</p>
+<p>Together with Paula, I began with a broad exploration of possible themes. We looked at different topics including identity, mental health, purpose, time, perception, and other personal and social experiences. We collected references, questions, and possible directions in Figma and gradually compared them.</p>
+<p>For example:</p>
+<figure class="row"><img alt="" loading="lazy" src="img/image7.png"/><img alt="" loading="lazy" src="img/image4.png"/></figure>
+<p>At this stage, I did not know what the game would be about, and I did not want to decide on a mechanic before understanding the subject.</p>
+<p>At the same time, I was already interested in a more specific design problem: <strong>how can an interaction communicate an aspect of human experience?</strong></p>
+<p>I started from questions such as:</p>
+<ul>
+<li><blockquote>
+<p>What makes a player interaction meaningfully embody an aspect of a character's lived experience?</p>
+</blockquote></li>
+<li><blockquote>
+<p>How can abstract aspects of lived experience be translated into player actions and game mechanics?</p>
+</blockquote></li>
+<li><blockquote>
+<p>How can these interactions communicate experiences that the player may not have personally lived?</p>
+</blockquote></li>
+<li><blockquote>
+<p>What design relationships between player action and narrative meaning make an interaction feel meaningful rather than merely symbolic?</p>
+</blockquote></li>
+</ul>
+<p>My initial design goal was:</p>
+<blockquote>
+<p><strong>To create game interactions that allow players to experience aspects of a human experience through play.</strong></p>
+</blockquote>
+<p>I wanted to explore this through the experience of <strong>time passing and aging</strong>.</p>
+<blockquote>
+<figure class="single"><img alt="" loading="lazy" src="img/image8.png"/></figure>
+</blockquote>
+<p>This also made me realise that representing an experience through a mechanic is not as simple as finding something that looks like a metaphor.</p>
+<p>A mechanic can be metaphorical but still feel arbitrary. It can represent something without making the player actually experience it. I was interested in the difference between <strong>representing an experience</strong> and <strong>making the player engage with an experience through their own actions</strong>.</p>
+<p>This led me to a more direct question:</p>
+<blockquote>
+<p>“<em><strong>How do you make someone feel time passing?”</strong></em></p>
+</blockquote>
+<p>I did not have an answer yet. In fact, this became one of the main problems I wanted to investigate.</p>
+<h2 class="unnumbered" id="finding-the-duality-of-time"><strong>Finding the duality of time</strong></h2>
+<p>While exploring the different themes, we kept coming back to time.</p>
+<figure class="single"><img alt="" loading="lazy" src="img/image12.png"/></figure>
+<p>There was something interesting about the fact that time is always present in our lives, but our relationship with it can be very different depending on how we experience it.</p>
+<p>The more we looked into it, the more we noticed that time seemed to contain a kind of duality.</p>
+<p>On one side, there is the anxiety of time passing. Getting older, losing people, feeling that there is not enough time, looking back at the past, or worrying about the future.</p>
+<p>On the other side, there is the possibility of experiencing time differently: slowing down, waiting, being present, and taking time without necessarily seeing it as wasted time.</p>
+<p>This became the starting point for <em>In the Meantime</em>.</p>
+<p>We decided to explore these two sides separately. Paula became more interested in the anxiety around time passing, aging, nostalgia, anticipation, and mortality. I became more interested in the other side: <strong>the beauty of taking time</strong>.</p>
+<p>This was an important moment because the research question became less about simply representing time passing and more about asking what kind of relationship with time we could create through play.</p>
+<figure class="single"><img alt="" loading="lazy" src="img/image10.png"/></figure>
+<p><strong>Status:</strong> Broad research completed enough to identify time as the main theme and to divide our research into two different directions.</p>
+<h2 class="unnumbered" id="looking-at-how-games-deal-with-time"><strong>Looking at how games deal with time</strong></h2>
+<p>Before thinking about my own mechanic, Paula and I also played games in which time is an important part of the experience.</p>
+<p>During four different days the following week, we played <em>What Remains of Edith Finch</em>, <em>Before Your Eyes</em>, <em>12 Minutes</em>, and <em>Outer Wilds</em>.</p>
+<p>I was interested in looking at how these games make time part of the player's experience, even though they approach it in very different ways.</p>
+<p>I did not want to treat them simply as references to copy. I wanted to understand what the player actually does, how time is communicated through interaction, and what kind of relationship with time each game creates.</p>
+<h4 class="unnumbered" id="what-remains-of-edith-finch"><strong>What Remains of Edith Finch</strong></h4>
+<p><em>What Remains of Edith Finch</em> immediately stood out to me because of how closely its narrative and interactions are connected.</p>
+<p>I really liked the voice-over because it constantly guided me through the story without making me feel like I was simply being told what happened. I also really liked the way some of the text exists physically in the space and moves in ways that follow the narration. The words are not just subtitles on the screen. They become part of the environment.</p>
+<p>What fascinated me most was the way the game tells the story through different members of the Finch family. Each section gives the player a different way of interacting with the world, depending on whose story they are experiencing. This felt very close to the question I had been asking myself:</p>
+<p><strong>How can a mechanic communicate an experience instead of simply representing it?</strong></p>
+<p>The mechanics are not interchangeable. They are designed around the specific perspective and experience of each character.</p>
+<p>I also liked the use of very analogue-feeling objects and interactions, such as the flipbook-like sequences and the pop-up book. These details made the act of discovering the story feel more physical.</p>
+<p>Another thing that stayed with me was how the game approaches mental health and difficult personal experiences through the perspective of the person experiencing them, rather than simply explaining them from the outside.</p>
+<p>In relation to time, I found the structure especially interesting. Time does not feel completely linear. The player is physically moving through the Finch house in the present, but the house constantly brings back stories from the past. The rooms and objects become traces of people who are no longer there.</p>
+<p>So, in a way, the past is still present in the space.</p>
+<p>This made me think that perhaps time does not always have to be represented by showing a clock, a timer, or something visibly getting older. It can also be experienced through <strong>what remains after time has passed</strong>.</p>
+<h4 class="unnumbered" id="before-your-eyes"><strong>Before Your Eyes</strong></h4>
+<p><em>Before Your Eyes</em> interested me for a very different reason.</p>
+<p>The blinking mechanic immediately stood out to me because it is directly connected to the structure of the story. The player controls the progression of the protagonist's memories by blinking. The game begins after the protagonist's death, and the player is taken through important moments of his life as memories.</p>
+<p>What I found particularly interesting was that the mechanic does not only communicate that memories are temporary. It also creates a feeling of <strong>not being able to hold on to them</strong>.</p>
+<p>I often wanted to keep my eyes open because I wanted to stay in a particular moment for longer. But at the same time, holding my eyes open became uncomfortable. I was physically trying to resist the passage of the scene.</p>
+<p>That created a strange feeling: I wanted to preserve the memory, but the interaction itself was telling me that I could not keep it forever.</p>
+<p>This made the mechanic feel meaningful to me because the player's physical action is connected to the emotional situation of the character.</p>
+<p>I also found the relationship between memory and truth interesting. As the story develops, the player learns that memories are not necessarily complete or reliable. The game gradually makes the player question what is being remembered and what has been left out.</p>
+<p>So here, time is experienced through <strong>memory, loss, and the impossibility of staying in a moment forever</strong>.</p>
+<p>This was probably one of the clearest examples I found of the kind of thing I was initially looking for: an interaction that does not simply represent an idea, but makes the player physically participate in it.</p>
+<h4 class="unnumbered" id="minutes"><strong>12 Minutes</strong></h4>
+<p><em>12 Minutes</em> approaches time almost completely differently.</p>
+<p>The game is built around a repeating twelve-minute loop. The protagonist repeatedly returns to the beginning of the same situation, while trying to understand what is happening and find a way to change the outcome.</p>
+<p>The first time I played, the time limit created a lot of anxiety for me. I knew that after a certain point the police officer would arrive, the situation would escalate, and I would eventually die or the loop would restart.</p>
+<p>Because of this, I did not experience the twelve minutes as an opportunity to slow down. I experienced them as something that was running out.</p>
+<p>I was constantly thinking about what I could do before the time was gone.</p>
+<p>This is interesting for my research because it showed me that <strong>the same fixed amount of time can feel completely different depending on the player's relationship with it</strong>.</p>
+<p>The game technically gives me twelve minutes, but because I am afraid of running out of time, those twelve minutes feel much shorter.</p>
+<p>The repetition of the loop also changes the way the story is revealed. Information is not given to me all at once. I learn something, repeat the situation, use what I have learned, and then try something different. The loop therefore becomes both a narrative structure and a way of learning.</p>
+<p>What I found interesting here is that repetition does not necessarily create calm or presence. In this case, repetition is connected to pressure, uncertainty, and the feeling that I need to solve something before time runs out.</p>
+<h4 class="unnumbered" id="outer-wilds"><strong>Outer Wilds</strong></h4>
+<p><em>Outer Wilds</em> also uses a time loop, but my experience of it was very different from <em>12 Minutes</em>.</p>
+<p>The loop lasts around 22 minutes, after which the sun goes supernova and the solar system resets. The player keeps the knowledge gained during previous loops, even though the world itself returns to the beginning.</p>
+<p>At first, I expected the 22-minute limit to create the same kind of pressure as <em>12 Minutes</em>. Instead, I found myself much more willing to take my time and explore.</p>
+<p>There is still a deadline, but the main goal is not to prevent the next loop from happening. Death and the reset are part of how the game works.</p>
+<p>This changes my relationship with time.</p>
+<p>I can spend an entire loop exploring somewhere, reading something, following a clue, or simply trying to understand what is happening. When the loop ends, I have not necessarily lost everything. I have gained knowledge.</p>
+<p>This created a very different feeling from <em>12 Minutes</em>. In <em>12 Minutes</em>, I was thinking:</p>
+<p><strong>How can I stop time from running out?</strong></p>
+<p>In <em>Outer Wilds</em>, I was more often thinking:</p>
+<p><strong>What can I discover before the loop ends?</strong></p>
+<p>The time is very precisely structured, but my perception of it changes depending on what I am doing. Sometimes twenty-two minutes felt extremely short because I was deeply focused on discovering something. At other moments, I became very aware of how much time was left because I needed to reach somewhere before the end of the loop.</p>
+<p>What I found especially interesting is that the player can spend many hours playing the game, even though each individual loop is only about 22 minutes. The player accumulates knowledge across those repeated periods.</p>
+<p>This means that the game uses repetition and accumulation in a very different way from <em>12 Minutes</em>: the world resets, but the player's understanding accumulates.</p>
+<h4 class="unnumbered" id="what-i-took-from-these-games"><strong>What I took from these games</strong></h4>
+<p>These four games made me realise that there is not one way of making a player experience time.</p>
+<p><em>Edith Finch</em> made me think about time through memory, traces, and the way the past remains present in spaces.</p>
+<p><em>Before Your Eyes</em> made time physical by connecting it to the player's own body and making it impossible to hold on to a moment forever.</p>
+<p><em>12 Minutes</em> made time feel like something running out, creating pressure and anxiety.</p>
+<p><em>Outer Wilds</em> also limits time, but the repetition of the loop allows knowledge to accumulate, making the player more willing to explore and take time.</p>
+<p>This was useful because I started to see that <strong>the way time feels depends not only on how time is represented, but on what the player is asked to do while time is passing.</strong></p>
+<p>That brought me back to my original question about interaction.</p>
+<p>If I want to explore the beauty of taking time, I probably should not simply show time passing. I need to think about <strong>what the player is doing during that time</strong>, and whether the interaction itself encourages them to stay with the moment rather than constantly trying to reach the next outcome.</p>
+<p>At this point, I was still working at the level of the experience of time rather than a specific mechanic.</p>
+<p><strong>Status:</strong> Games played and initial observations recorded. These games helped me understand different relationships between time, interaction, memory, pressure, and accumulation, but I had not yet decided what mechanic I wanted to explore.</p>
+
+</section><section><h1 class="unnumbered" id="my-direction-the-beauty-of-taking-time"><strong>My direction — The beauty of taking time</strong></h1>
+<p>After looking at different ways games can deal with time, I became more interested in the other side of my research: the beauty of taking time.</p>
+<p>I was interested in activities where I already know that the process will take time, but I choose to do them anyway.</p>
+<p>Things like diamond painting, paint-by-numbers, colouring, LEGO, knitting, and similar activities can take hours. The interesting part is that the time they require is not necessarily a problem. In many cases, it is part of the reason for doing them.</p>
+<p>I am not only doing them because I want the finished object. I am also choosing to spend time doing the activity itself.</p>
+<p>This made me ask:</p>
+<p class="question">What makes us want to spend time doing something when the outcome is not the main reason we are doing it?</p>
+<h2 class="unnumbered" id="looking-at-activities-where-the-process-is-the-point"><strong>Looking at activities where the process is the point</strong></h2>
+<p>I started collecting examples of these activities and analysing them in Figma.</p>
+<figure class="single"><img alt="" loading="lazy" src="img/image5.png"/></figure>
+<p>I made a table comparing different activities and looking for recurring characteristics. I looked at things such as repetition, accumulation, feedback, choice, challenge, rhythm, visible progress, and the relationship between the process and the final outcome.</p>
+<p>The more I compared them, the more I noticed that many of these activities have a similar structure:</p>
+<p class="formula"><strong>simple action → repetition → immediate feedback → gradual accumulation</strong></p>
+<p>The action itself is often quite simple, but something changes every time I do it. A diamond is placed, a colour is filled, a LEGO piece is added, a stitch is made.</p>
+<p>This made me more interested in the process itself.</p>
+<p>I started asking:</p>
+<p class="question">Can a simple interaction be engaging even when it does not require constant problem-solving?</p>
+<p>And also:</p>
+<p class="question">What makes repetition feel satisfying rather than boring?</p>
+<h2 class="unnumbered" id="flow-and-the-value-of-the-process"><strong>Flow and the value of the process</strong></h2>
+<p>While analysing these activities, I started looking at Mihaly Csikszentmihalyi's work on flow, particularly the idea of an autotelic experience.</p>
+<p>What interested me was the idea that an activity can become rewarding in itself, rather than only being a way of reaching an external goal.</p>
+<p>This seemed relevant to what I was observing.</p>
+<p>For example, when doing diamond painting, I know that there is a finished picture that I am working towards. But the individual actions can still be satisfying. Placing one piece, seeing it fit, and then placing the next one can become the activity I am actually enjoying.</p>
+<p>This made me question whether a game about taking time needs a strong external objective at all.</p>
+<p class="question">Could the interaction itself be enough to make the player want to stay?</p>
+<p>I did not want to assume that repetition automatically creates this experience, though. Repetition can also become monotonous, frustrating, or boring.</p>
+<p>So I started to think of repetition as a possible structure to investigate, rather than as the answer.</p>
+
+<h2 class="unnumbered" id="comparing-repetitive-activities"><strong>Comparing repetitive activities</strong></h2>
+<p>I then expanded the comparison and looked at different activities more systematically.</p>
+<p>Some patterns became more visible.</p>
+<p>Many of the activities had:</p>
+<ul class="checklist"><li>simple and repeatable actions</li><li>immediate feedback</li><li>visible accumulation or progress</li><li>a certain rhythm</li><li>relatively low cognitive demand</li><li>an outcome that gradually takes shape</li></ul>
+
+
+
+
+
+<p>But they were not all the same.</p>
+<p>For example, LEGO gives the player much more freedom and choice. Diamond painting has very little choice but a very clear accumulation. Gardening introduces waiting and change that happens partly without the player's direct action.</p>
+<figure class="single"><img alt="" loading="lazy" src="img/image3.png"/></figure>
+<p>This comparison helped me realise that repetition alone was probably not the interesting part.</p>
+<p>I became more interested in the combination between repetition, feedback, accumulation, and meaning.</p>
+
+</section><section><h1 class="unnumbered" id="why-knitting"><strong>Why knitting?</strong></h1>
+<p>Among the activities I looked at, knitting started to feel particularly interesting.</p>
+<p>It has the repetitive and rhythmic action I was looking for, but every action also contributes to something that gradually exists in the world.</p>
+<p>A stitch is small and almost insignificant on its own. After many stitches, it becomes a piece of fabric, and eventually a complete object.</p>
+<p>There is also another element that I found important: knitting can have a relational purpose.</p>
+<p>You can make something for yourself, but you can also make something for another person. The time spent making the object can therefore become part of what the object means.</p>
+<p>This reminded me of other activities where the process can be connected to care, such as cooking something for someone.</p>
+<p>So knitting seemed to connect several things I was already interested in:</p>
+<p class="formula"><strong>repetition → time spent → accumulation → finished object → meaning</strong></p>
+<p>Knitting also has a strong cultural association with aging and older generations. It is often connected to grandparents, family traditions, and knowledge passed from one generation to another.</p>
+<p>I do not want to reduce knitting to a symbol of old age, but this association makes it particularly relevant to a project about time, aging, and the passage of life.</p>
+<p>Another reason I wanted to continue exploring knitting is that it contains its own system of learning.</p>
+<p>Knitting is not simply repeating the same movement. It has stitches, patterns, abbreviations, and charts. The player can gradually learn how different instructions correspond to different physical actions.</p>
+<p>This creates another possible relationship:</p>
+<p class="formula"><strong>pattern → instruction → movement → stitch → visual pattern</strong></p>
+<p>I find this particularly interesting from a game design perspective because the player could gradually learn the system through play. Instead of simply pressing a button to produce a stitch, they could learn to recognise a pattern, translate it into a sequence of movements, and eventually perform that sequence more naturally.</p>
+<p class="question">This also makes me think about rhythm. At first, every movement requires attention. With repetition, the sequence may become more familiar and eventually more automatic. I am interested in what happens during this transition: when does repetition stop feeling like a task and start feeling like a rhythm?</p>
+<p>There is also the possibility of mistakes. In knitting, an error does not necessarily mean starting again from the beginning. A stitch can be recognised as wrong, undone, and corrected. The process can move backwards before continuing forward.</p>
+<p>Finally, knitting is relatively uncommon as a central game interaction. There are many games based around activities such as farming, cooking, or crafting, but I rarely see the actual physical process of knitting becoming the core interaction.</p>
+<p>This makes it interesting to investigate not simply because it is unusual, but because its real-world properties could offer something specific to a game about time.</p>
+<p>At this point, I did not want to assume that knitting was the right mechanic. Instead, I thought these qualities gave me enough reasons to continue investigating it.</p>
+<p>The question was no longer simply:</p>
+<p>“How can I make knitting work as a game mechanic?”</p>
+<p>It became:</p>
+<p><strong>“What is it about knitting that makes the time spent doing it meaningful, and which of these qualities can actually be translated into a game?”</strong></p>
+<p>That became the reason for starting to prototype.</p>
+</section><section><h1 class="unnumbered" id="first-prototyping-phase-testing-repetition-through-keyboard-input"><strong>First prototyping phase — testing repetition through keyboard input</strong></h1>
+<p>My first prototypes focused on a very simple question:</p>
+<p class="question">Can repeating a simple knitting-related action remain engaging over time?</p>
+<p>I created several variations using keyboard input. Some focused on a fixed sequence, while others introduced changes such as different sequences, colours, rhythm, or increasing patterns.</p>
+<p>The goal was not to make realistic knitting yet. I wanted to isolate the interaction and see how different types of repetition affected the experience.</p>
+<p>This led me to questions such as:</p>
+<ul class="checklist"><li>Does predictability make repetition more calming?</li><li>How much variation is necessary before repetition becomes more engaging?</li><li>Can rhythm make a repetitive action feel more satisfying?</li><li>Does adding a score, combo, or time pressure change the experience?</li><li>Does the player focus on the action itself, or on trying to perform correctly?</li></ul>
+
+
+
+
+<h4 class="unnumbered" id="playtest-1-keyboard-based-interaction"><strong>Playtest 1 — Keyboard-based interaction</strong></h4>
+<figure class="row"><img alt="" loading="lazy" src="img/image11.png"/><img alt="" loading="lazy" src="img/image9.gif"/></figure>
+<p>The first playtest showed me that the interaction was not producing the experience I expected.</p>
+<p>The participant became anxious and tried to knit as quickly as possible. They looked at the keyboard more than at the knitting itself and did not find the interaction particularly satisfying.</p>
+<p>This made me question one of my initial assumptions:</p>
+<p class="question">If the action is repetitive and simple, why would the player actually want to stay with it?</p>
+<p>It also made me realise that I might be introducing pressure through the way the interaction was structured.</p>
+<p>The prototype therefore helped me identify a problem: <strong>repetition by itself does not create the experience I am looking for.</strong></p>
+<p><strong>Status:</strong> The keyboard prototypes helped identify problems with predictability, visual attention, speed, and pressure. I decided to investigate a more physical form of interaction.</p>
+
+</section><section><h1 class="unnumbered" id="second-prototyping-phase-moving-towards-physical-interaction"><strong>Second prototyping phase — moving towards physical interaction</strong></h1>
+<figure class="row"><img alt="" loading="lazy" src="img/image1.png"/><img alt="" loading="lazy" src="img/image2.gif"/></figure>
+<p>After the first playtest, I became more interested in the physical action of knitting itself.</p>
+<p>Instead of asking the player to press the correct key, I wanted to investigate whether moving the needle could become the interaction.</p>
+<p>I created a second group of prototypes where the player used the mouse to control the movement of the needle. The first version used two needles and a more complex movement, while a later version simplified the interaction into a target-based movement.</p>
+<p>The important question was no longer only whether repetition was engaging, but:</p>
+<p class="question"><strong>Does making the interaction more physical make the player feel more involved in the process?</strong></p>
+<p>The playtest showed that the idea had potential. Moving the needle felt more connected to the action of knitting than simply pressing keys.</p>
+<p>However, it still did not feel like something I would necessarily want to continue doing for a long time.</p>
+<p>There was still a lack of challenge and progression, but I also realised that simply adding more challenge was probably not the answer. I was missing the satisfaction that could come from the action itself, from seeing the result accumulate, and from understanding what I was actually trying to create.</p>
+<p>The interaction was interesting for a short time, but it did not yet create the sustained engagement I was looking for.</p>
+<p>This made me realise that I was still reproducing only one part of knitting: the physical movement.</p>
+
+</section><section><h1 class="unnumbered" id="current-interaction-research-learning-the-language-of-knitting"><strong>Current interaction research — learning the language of knitting</strong></h1>
+<p>At this point, I realised that I was still trying to invent the interaction myself.</p>
+<p>I was making sequences, paths, targets, and movements, but I had not yet looked closely enough at how knitting is actually taught and communicated.</p>
+<p>This led to my current line of investigation.</p>
+<figure class="single"><img alt="" loading="lazy" src="img/image6.png"/></figure>
+<p>I am now looking at the different practices and visual languages used in knitting, crochet, and sewing, and especially at how patterns and tutorials communicate a sequence of actions.</p>
+<p>I want to understand:</p>
+<ul class="checklist"><li>What are the basic differences between knitting and crochet?</li><li>Which one is more suitable for the interaction I am trying to create?</li><li>How are stitches represented in patterns?</li><li>How do people learn a new stitch or pattern?</li><li>What visual symbols or conventions are used to communicate these actions?</li><li>Could these existing conventions become part of the game interaction itself?</li></ul>
+
+
+
+
+
+<p>The idea is not simply to reproduce a real knitting tutorial inside a game.</p>
+<p>Instead, I am interested in whether these existing systems for communicating craft actions can give me a better foundation for designing the interaction.</p>
+<p>For example, rather than inventing an arbitrary sequence of keyboard inputs, the game could use the actual visual or symbolic language people already use to understand a knitting pattern.</p>
+<p>This is still in development.</p>
+<p>I am currently working on Prototype 3, using some of the existing code from the previous prototypes as a starting point while investigating these real-world conventions.</p>
+<p>The question is now:</p>
+<p class="question"><strong>Can the language used to teach knitting become part of the game mechanic?</strong></p>
+<p>I do not know the answer yet.</p>
+
+</section><section><h1 class="unnumbered" id="from-mechanic-to-game-developing-the-protagonists-lifetime"><strong>From mechanic to game — developing the protagonist's lifetime</strong></h1>
+<p>While I was investigating the interaction, Paula and I also started developing the game itself more concretely.</p>
+<p>We realised that if the project is about the experience of time, we did not want the mechanic to exist separately from the character's life.</p>
+<p>We therefore started building a lifetime for the protagonist.</p>
+<p>The story begins in childhood, when she spends time with her grandmother. The grandmother teaches her how to knit, and knitting becomes part of a shared routine between them.</p>
+<p>We started imagining these moments not only as lessons, but as ordinary time spent together: preparing something to drink or eat, sitting together, talking, making mistakes, trying again, and gradually learning.</p>
+<p>The knitting is therefore connected to the relationship before it becomes connected to memory.</p>
+<p>As the protagonist grows older, the knitting can also become more complex. She learns new stitches and patterns and becomes more independent.</p>
+<p>We are interested in showing this development through the interaction itself. At first, the player may need more guidance. Later, the protagonist can understand more complex patterns and perform them more naturally.</p>
+<p>This gives the mechanic a possible relationship with the protagonist's age: the player does not simply repeat the same activity throughout the whole game, but learns it alongside her.</p>
+
+<h2 class="unnumbered" id="developing-the-relationship-with-time-and-death"><strong>Developing the relationship with time and death</strong></h2>
+<p>We also started thinking about the protagonist's adult life and how her understanding of time could change.</p>
+<p>One direction we are currently exploring is having her work in emergency situations, where she is frequently confronted with death.</p>
+<p>This would give her a very different relationship with time from the one she had as a child.</p>
+<p>When she was younger, time spent with her grandmother could feel ordinary and almost invisible.</p>
+<p>As an adult, repeatedly seeing how quickly life can change could make her more aware of how limited time is.</p>
+<p>This is important because I do not want the game to simply tell the player that time is precious.</p>
+<p>I want the protagonist's relationship with time to develop through her life.</p>
+<p>The things she experiences, the people she loses, and the routines she chooses to keep can gradually change the meaning of the same activity.</p>
+<p>This is where the two sides of our overall project can start to connect.</p>
+<p>Paula is investigating the anxiety of time passing, loss, aging, and mortality.</p>
+<p>My direction is interested in what happens when, despite knowing that time passes, we choose to spend it on small and meaningful things.</p>
+<p>The protagonist's awareness of death could therefore become one of the reasons she starts valuing ordinary moments more.</p>
+
+</section><section><h1 class="unnumbered" id="the-grandmother-and-the-meaning-of-knitting"><strong>The grandmother and the meaning of knitting</strong></h1>
+<p>The grandmother's death became an important part of the lifetime we were developing.</p>
+<p>We are currently imagining her death as something that is expected rather than sudden. She has lived a long life, and the protagonist knows that this moment will eventually come.</p>
+<p>After her grandmother is gone, the knitting remains.</p>
+<p>This changes the meaning of the activity.</p>
+<p>When the protagonist was young, knitting was something she did with her grandmother.</p>
+<p>Later, it becomes something she can continue doing herself.</p>
+<p>The practice survives even though the person who taught it to her does not.</p>
+<p>This connects to one of the things I found most interesting about knitting during my research:</p>
+<p class="formula"><strong>repetition → time spent → accumulation → object → relationship → memory</strong></p>
+<p>The knitted object can also remain after the moment of making it has passed.</p>
+<p>This gives us a possible way to connect the physical accumulation of stitches with the accumulation of a life.</p>
+<p>The game does not necessarily have to say that knitting represents time.</p>
+<p>Instead, the player could spend time making something, while the object gradually becomes a trace of that time.</p>
+
+</section><section><h1 class="unnumbered" id="developing-the-narrative-around-the-interaction"><strong>Developing the narrative around the interaction</strong></h1>
+<p>As we developed the lifetime, we also started thinking about how the story should actually be delivered to the player.</p>
+<p>One of our strongest references became <em>What Remains of Edith Finch</em>.</p>
+<p>We were particularly interested in its use of voice-over because the story can unfold while the player is still interacting with the world.</p>
+<p>This seems particularly relevant to our project because we do not want the narrative to constantly interrupt the repetitive activity.</p>
+<p>If the core interaction is something the player needs to stay with, voice-over could allow the protagonist's life and thoughts to unfold around the player's actions.</p>
+<p>We are therefore currently considering voice-over as one of the main ways of telling the story.</p>
+<p>We are also considering smaller written elements in the environment, inspired by the way <em>Edith Finch</em> integrates text into the physical space rather than treating it only as subtitles.</p>
+<p>We have not decided exactly who is speaking, when the voice-over happens, or how much information should be given directly.</p>
+<p>These are still narrative questions we need to explore.</p>
+<p>What we know at this point is that we want the story to develop around the activity rather than constantly stopping it.</p>
+
+</section><section><h1 class="unnumbered" id="from-a-mechanic-to-a-world"><strong>From a mechanic to a world</strong></h1>
+<p>As the narrative became more developed, we also started thinking about the game as a space rather than only as a sequence of interactions.</p>
+<p>We are currently imagining the game in 3D and from a first-person perspective.</p>
+<p>This is partly because we want the player to experience the protagonist's everyday routines through the space around them.</p>
+<p>The environment could contain objects, places, and small changes that become meaningful as the protagonist grows older.</p>
+<p>The same chair, table, window, knitted objects, or other familiar elements could appear at different moments in her life.</p>
+<p>This connects back to what I learned from <em>What Remains of Edith Finch</em>: time does not always need to be represented directly. It can also be experienced through what changes and what remains in a space.</p>
+<p>For me, choosing 3D is therefore not only an aesthetic decision.</p>
+<p>I am interested in whether a spatial environment can help us communicate the passage of a life through routines, objects, and changes that the player gradually notices.</p>
+<p>This is also a technical challenge for me because I have not previously developed a complete 3D game.</p>
+<p>I have therefore started researching the Unity 3D workflow and how to build a simple first-person environment.</p>
+<p>This is not yet a polished production pipeline. At this stage, I am learning what is technically possible and how the spatial format could support the experience we are trying to create.</p>
+
+</section><section><h1 class="unnumbered" id="what-i-am-still-uncertain-about"><strong>What I am still uncertain about</strong></h1>
+<p>Looking back at the process so far, the questions have gradually become more specific.</p>
+<p>I started with:</p>
+<p class="question"><strong>How do you make someone feel time passing?</strong></p>
+<p>Then:</p>
+<p class="question"><strong>What kind of interaction could support the experience of taking time?</strong></p>
+<p>Then:</p>
+<p class="question"><strong>What makes a repetitive activity satisfying rather than boring?</strong></p>
+<p>Then:</p>
+<p class="question"><strong>Can a repetitive interaction make the player want to stay with the process?</strong></p>
+<p>And now I am investigating:</p>
+<ul class="checklist"><li>What role do feedback, accumulation, rhythm, variation, and challenge play?</li><li>Can physical interaction make the process more meaningful?</li><li>How can I create progression without turning the activity into pressure?</li><li>Can learning become part of the satisfaction of repetition?</li></ul>
+
+
+
+<p class="question">Can the language of a real-world craft become part of the interaction rather than just its visual representation?</p>
+<ul class="checklist"><li>What qualities of knitting are actually meaningful for the experience I want to create?</li><li>Is knitting really the right core mechanic, or is another repetitive activity better suited to the project?</li><li>How can the narrative make the repeated activity meaningful rather than simply giving it a story around it?</li><li>How can the protagonist's lifetime change the way the same interaction feels at different moments?</li><li>How can the environment communicate the passage of time without relying on explicit clocks or timers?</li></ul>
+
+
+
+
+<p>These questions are still open.</p>
+<p>I do not want to decide too early that knitting is the final mechanic simply because it is an interesting fit.</p>
+<p>The feedback I have received has also made me question whether knitting is actually the best interaction for the experience we want to create.</p>
+<p>For this reason, I am currently treating knitting as a strong candidate and a research context rather than a final answer.</p>
+<p>I want to compare it with other possible activities and understand more clearly what I actually need from the core interaction.</p>
+
+</section><section><h1 class="unnumbered" id="current-understanding"><strong>Current understanding</strong></h1>
+<p>At the beginning of this project, I thought my main problem was finding a way to represent time.</p>
+<p>Now I think the problem is more specific.</p>
+<p>I am interested in <strong>what the player does while time is passing</strong>.</p>
+<p>I am interested in activities where the player is not constantly trying to reach the next objective, but can spend time doing something, repeating it, learning it, and watching something gradually change.</p>
+<p>Knitting became interesting because it combines many of these qualities. It is repetitive, rhythmic, accumulative, learnable, connected to care and relationships, and culturally connected to generations.</p>
+<p>But the prototypes have also shown me that these qualities do not automatically become a satisfying game interaction.</p>
+<p>The movement can be interesting without being engaging for a long period. Repetition can become pressure. A simple action can become boring if there is not enough variation, feedback, challenge, or meaning.</p>
+<p>This is why I am not trying to defend knitting as the answer yet.</p>
+<p>Instead, I am using it to investigate a larger design problem:</p>
+<p class="question"><strong>How can a game make spending time feel meaningful?</strong></p>
+<p>And alongside this interaction research, we are now developing the life of a protagonist whose relationship with time changes as she grows older, loses people, learns, remembers, and continues the small practices that connect her to the people she loved.</p>
+<p>The next step is therefore not simply to make a bigger knitting prototype.</p>
+<p>It is to test the relationship between <strong>interaction, accumulation, narrative, and time</strong>.</p>
+<p>I want to understand what makes a player stay with an activity, what makes repetition meaningful rather than monotonous, and whether the time spent performing the interaction can become part of the emotional meaning of the game itself.</p>
+</section>
+</main>
+</body>
+</html>
